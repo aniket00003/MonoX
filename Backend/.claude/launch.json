@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "dashboard/frontend", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd dashboard/backend && ../../venv/Scripts/python.exe main.py"],
+      "port": 8000
+    },
+    {
+      "name": "api-gateway",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "OTEL_SERVICE_NAME=api-gateway ./instrumentation/node-wrapper/run_instrumented.sh node microservices/api-gateway/index.js"],
+      "port": 3001
+    },
+    {
+      "name": "quote-service",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "OTEL_SERVICE_NAME=python-service ./instrumentation/python-wrapper/run_instrumented.sh ./venv/Scripts/python.exe microservices/quote-service/main.py"],
+      "port": 5000
+    },
+    {
+      "name": "web-storefront",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "OTEL_SERVICE_NAME=web-storefront ./instrumentation/node-wrapper/run_instrumented.sh node microservices/web-storefront/index.js"],
+      "port": 4000
+    }
+  ]
+}
