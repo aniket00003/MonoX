@@ -1,4 +1,4 @@
-# ObserveX – Cognitive Observability Dashboard (Frontend-only Demo)
+# MonoX – Cognitive Observability Dashboard (Frontend-only Demo)
 
 Enterprise-style observability dashboard demo with simulated real-time metrics, anomaly detection, dependency graph health and AI-powered RCA cards.
 
