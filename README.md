@@ -2,9 +2,20 @@
 
 MonoX helps developers investigate slow or failing API requests across microservices. It collects telemetry from instrumented services, flags unusual behavior, and surfaces incidents in a dashboard.
 
-## How an investigation works
+[Run the frontend demo](Frontend/#run-locally) · [Set up the full stack](Backend/#setup)
 
-Suppose an API route slows down. An operator can start with the dashboard’s **P99 latency** to see how the slowest requests are behaving, then inspect the incident stream to see which detector fired. One detector looks for a rise in the number of database calls associated with a request. That gives the operator a specific lead to investigate in the trace.
+[![ObserveX demo dashboard showing requests per second, a latency spike, and error rate](Documentation/dashboard-demo.png)](Documentation/dashboard-demo.png)
+
+*Simulated traffic in the standalone frontend. Select the image for a full-size view.*
+
+<details>
+<summary>What happens when an API slows down?</summary>
+
+1. In the full stack, check **P99 latency** to see whether the slowest requests are taking longer.
+2. Check the incident stream for the same time window. A database fan-out alert indicates that a request made more downstream calls than expected.
+3. Inspect the trace for repeated database calls and their durations to see whether they explain the delay.
+
+</details>
 
 ## Explore the project
 
@@ -15,6 +26,16 @@ Suppose an API route slows down. An operator can start with the dashboard’s **
 | [Project documentation](Documentation/) | The requirements specification, project report, research paper, and presentation. |
 
 ## How telemetry reaches the dashboard
+
+```mermaid
+flowchart TD
+    A[Instrumented services] -->|Telemetry| B[OpenTelemetry Collector]
+    B --> C[RabbitMQ]
+    C --> D[Bytewax stream processor]
+    D -->|Scored traces and anomalies| E[FastAPI backend]
+    E -->|Store| F[(SQLite)]
+    E -->|WebSocket updates| G[Live dashboard]
+```
 
 1. **OpenTelemetry** collects traces, metrics, and logs from instrumented services.
 2. **RabbitMQ** carries telemetry to a **Bytewax** stream processor.
